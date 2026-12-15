@@ -115,7 +115,7 @@ label {
 
 .side-image {
   position: fixed;
-  top: 250px;
+  top: 290px;
   width: 220px;
   height: 300px;
   background-size: contain;
@@ -125,11 +125,11 @@ label {
 }
 
 .left-img {
-  left: 40px;
+  left: 160px;
   background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBpKu8E6qeexjcYP7hzmueFQk2MgpqCgCFOYvzsXOy0A&s");
 }
 
 .right-img {
-  right: 40px;
+  right: 160px;
   background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh7NuRhbj1dX-EnYER_mb0M5z0ZuhiFXQ53W2ooit7FT27pw6o2rulsi05&s=10");
 }
