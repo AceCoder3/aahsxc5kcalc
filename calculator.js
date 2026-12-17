@@ -144,6 +144,10 @@ if (sky1 == "partly cloudy") {
 
 var heat_sum1 = dew1 + temp1 + (sun1 * sun_effectiveness1);
 
+if (heat_sum1 > 180 || heat_sum2 > 180) {
+    alert("Heat Sum is above 180. This calculator does not provide estimates above this limit.");
+    return;
+
 //This is the Hadley Table, look at the formula sheet doc to see it
 
 var hadley1 = 0;
@@ -377,11 +381,7 @@ if (heat_sum2 <= 100) {
   hadley2 = 6.0 + (8.0 - 6.0) * (heat_sum2 - 160) / (170 - 160);
 } else if (heat_sum2 <= 180) {
   hadley2 = 8.0 + (10.0 - 8.0) * (heat_sum2 - 170) / (180 - 170);
-} else if (heat_sum2 <= 200) {
-  hadley2 = 10.0 + (16.0 - 10.0) * (heat_sum2 - 180) / (200 - 180);
-} else if (heat_sum2 >= 200) {
-  hadley2 = 16;
-}
+} 
 
 var cold_slowdown2 = 0;
 if (temp2 < 20) {
@@ -464,6 +464,8 @@ if (isNaN(ratio)==true) {
   return;
 }
 
+    
+    
 var estimate = totaltime * ratio;
 var u = 0.007 + 0.1* (Math.abs(ratio-1));
 var low = estimate * (1-u);
