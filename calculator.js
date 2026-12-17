@@ -33,6 +33,11 @@ alert("Please enter a valid time");
 return;
 }
 
+if (totaltime < 600 || totaltime > 3000) {   // 10:00 to 50:00
+    alert("Please enter a realistic 5K time.");
+    return;
+}
+    
 var temp1 = document.getElementById("temp1").value;
 if (temp1 == "") {
 alert("The First Temperature Box is Empty");
