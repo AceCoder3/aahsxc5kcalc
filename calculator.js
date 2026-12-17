@@ -4,30 +4,29 @@ function Estimate() {
 
 document.getElementById("answer").innerHTML = "";
 
-  
-var runtime = document.getElementById("time").value;
-if (runtime == "") {
-alert("Put your time in the box please");
-return;
+var runtime = document.getElementById("time").value.trim();
+
+var timeParts = runtime.split(":");
+
+if (timeParts.length != 2) {
+    alert("Enter your time in mm:ss format (example: 18:25)");
+    return;
 }
 
-var parts = runtime.split(":");
-var mins = parseFloat(parts[0]);
-var secs = 0;
+var mins = Number(timeParts[0]);
+var secs = Number(timeParts[1]);
 
-if (parts.length > 1) {
-  if (parts[1] != "" && parts[1] != " ") {
-  secs = parseFloat(parts[1]);
-  }
+if (!Number.isInteger(mins) || !Number.isInteger(secs) ||
+    mins < 0 || secs < 0 || secs > 59) {
+    alert("Please enter a valid 5K time.");
+    return;
 }
 
-if (isNaN(mins) == true || isNaN(secs) == true) {
-alert("Please Enter a Numerical Time");
-return;
-}
-if (mins < 0 || secs < 0 || secs >= 60) {
-alert("Please enter a valid time");
-return;
+var totaltime = mins * 60 + secs;
+
+if (totaltime <= 0) {
+    alert("Please enter a valid 5K time.");
+    return;
 }
 if (mins == 0 && secs == 0) {
 alert("Please enter a valid time");
