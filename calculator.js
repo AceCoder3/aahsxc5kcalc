@@ -425,7 +425,7 @@ if (maxup2 <= 0) {
 var up2 = incline2 * laps2;
 var down2 = decline2 * laps2;
 var um2 = 1 + 0.03 * (maxup2 - 4);
-if (um2 < 0.9) { um2x = 0.9; }
+if (um2 < 0.9) { um2 = 0.9; }
 if (um2 > 1.8) { um2 = 1.8; }
 var dm2 = 1;
 if (maxdown2 > 8) {
