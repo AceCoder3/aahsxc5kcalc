@@ -2,6 +2,9 @@
 
 function Estimate() {
 
+document.getElementById("answer").innerHTML = "";
+
+  
 var runtime = document.getElementById("time").value;
 if (runtime == "") {
 alert("Put your time in the box please");
